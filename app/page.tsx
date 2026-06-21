@@ -76,10 +76,10 @@ export default function Home() {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center px-6 pt-24 pb-16">
       <div className="mb-12 flex flex-col items-center gap-3 text-center">
-        <h1 className="text-3xl font-semibold tracking-tight text-white">
+        <h1 className="text-3xl font-semibold tracking-tight text-text-primary">
           Analyze a GitHub Repository
         </h1>
-        <p className="max-w-lg text-sm text-gray-500">
+        <p className="max-w-lg text-sm text-text-secondary">
           Paste a GitHub repo URL to get AI-powered insights on code quality,
           structure, tech stack, and improvement suggestions.
         </p>
@@ -89,14 +89,14 @@ export default function Home() {
 
       <section className="mt-16 w-full space-y-8">
         <div>
-          <h2 className="mb-4 text-sm font-medium text-gray-400">
+          <h2 className="mb-4 text-sm font-medium text-text-secondary">
             Repository Info
           </h2>
           <ResultCard data={data} error={error} />
         </div>
 
         <div>
-          <h2 className="mb-4 text-sm font-medium text-gray-400">
+          <h2 className="mb-4 text-sm font-medium text-text-secondary">
             AI Analysis
           </h2>
 

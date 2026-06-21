@@ -22,7 +22,7 @@ export default function RepoInput({ onAnalyze, loading }: RepoInputProps) {
       onSubmit={handleSubmit}
       className="flex w-full max-w-xl flex-col gap-3"
     >
-      <label htmlFor="repo-url" className="text-sm font-medium text-gray-300">
+      <label htmlFor="repo-url" className="text-sm font-medium text-text-secondary">
         GitHub Repository URL
       </label>
       <div className="flex gap-2">
@@ -33,8 +33,8 @@ export default function RepoInput({ onAnalyze, loading }: RepoInputProps) {
           onChange={(e) => setValue(e.target.value)}
           placeholder="https://github.com/owner/repo"
           className={cn(
-            "flex h-10 w-full rounded-lg border bg-surface px-3 py-2 text-sm text-white",
-            "border-white/10 placeholder:text-gray-500",
+            "flex h-10 w-full rounded-lg border bg-surface px-3 py-2 text-sm text-text-primary",
+            "border-border placeholder:text-text-muted",
             "focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent",
             "transition-colors duration-150",
           )}
