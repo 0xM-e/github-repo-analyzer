@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GitHub Repo Intelligence
+
+> AI-powered GitHub repository analysis. Paste a URL, get instant insights on code quality, structure, tech stack, and improvement suggestions.
+
+## Features
+
+- **Repository Info** — Fetches name, description, stars, language, and topics from any public GitHub repo
+- **AI Analysis** — Generates a summary, tech stack inference, architecture explanation, and actionable improvement suggestions
+- **Smart Retry** — Automatically retries on rate limits with exponential backoff (1s → 3s)
+- **Fallback Model** — Switches to a secondary LLM if the primary is unavailable
+- **Dark SaaS UI** — Modern, minimal dark theme with loading, empty, error, and success states
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS v4 |
+| GitHub API | REST (`/repos/{owner}/{repo}`) |
+| LLM Provider | OpenRouter or Gemini |
+| UI Primitives | Custom (`Card`, `Spinner`, `EmptyState`, `ErrorState`) |
+
+## Architecture
+
+```
+app/                  → Routes & API endpoints
+  api/repo            → POST /api/repo (GitHub data)
+  api/analyze         → POST /api/analyze (AI analysis)
+components/           → React components
+  ui/                 → Reusable primitives
+services/             → External integrations
+  github.ts           → fetchRepoData, parseGithubUrl
+  ai.ts               → analyzeRepo, retry + fallback logic
+lib/                  → Utilities
+  utils.ts            → cn() class merger
+types/                → TypeScript interfaces
+  index.ts            → RepoData, AiAnalysis
+```
+
+**Data flow:**
+
+```
+User submits URL
+  → POST /api/repo → services/github.ts → GitHub REST API
+  → ResultCard renders repo info
+  → POST /api/analyze → services/ai.ts → OpenRouter / Gemini
+  → AnalysisCard renders AI insights
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20+
+- npm
+
+### Installation
+
+```bash
+git clone <repo-url>
+cd github-repo-analyzer
+npm install
+```
+
+### Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+# Required (pick one):
+OPENROUTER_API_KEY=sk-or-...
+# or
+GEMINI_API_KEY=AIza...
+
+# Optional (higher GitHub rate limit):
+GITHUB_TOKEN=ghp_...
+```
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `OPENROUTER_API_KEY` | One of these | [OpenRouter](https://openrouter.ai) API key |
+| `GEMINI_API_KEY` | One of these | [Google Gemini](https://aistudio.google.com/apikey) API key |
+| `GITHUB_TOKEN` | No | GitHub personal access token (60 → 5000 req/hr) |
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Deploy to [Vercel](https://vercel.com), [Netlify](https://netlify.com), or any Node.js host. Add the environment variables in your hosting dashboard.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Future Plans
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Repository file tree explorer
+- Dependency vulnerability scanning
+- Historical analysis & trends
+- Export reports as PDF
+- User accounts & saved repos
 
-## Deploy on Vercel
+## Built With
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project was created using **vibe coding** — an iterative, AI-assisted development workflow where the developer describes requirements in natural language and an AI agent generates the code in real time.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+This project is for portfolio/demo purposes. Free to use, modify, and reuse in your own projects.
