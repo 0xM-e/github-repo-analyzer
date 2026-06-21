@@ -3,7 +3,7 @@
 > AI-powered GitHub repository analysis. Paste a URL, get instant insights on code quality, structure, tech stack, and improvement suggestions.
 
 <p align="center">
-  <strong>🔗 <a href="https://github-repo-analyzer-deploy.vercel.app/">github-repo-analyzer-deploy.vercel.app</a></strong>
+  <strong>🔗 <a href="https://0xme-github-repo-analyzer.vercel.app/">0xme-github-repo-analyzer.vercel.app</a></strong>
 </p>
 
 ## Features
@@ -104,7 +104,7 @@ npm start
 
 ## Deployment
 
-Deployed at [github-repo-analyzer-deploy.vercel.app](https://github-repo-analyzer-deploy.vercel.app/). Deploy to [Vercel](https://vercel.com), [Netlify](https://netlify.com), or any Node.js host. Add the environment variables in your hosting dashboard.
+Deployed at [0xme-github-repo-analyzer.vercel.app](https://0xme-github-repo-analyzer.vercel.app/). Deploy to [Vercel](https://vercel.com), [Netlify](https://netlify.com), or any Node.js host. Add the environment variables in your hosting dashboard.
 
 ## Future Plans
 
